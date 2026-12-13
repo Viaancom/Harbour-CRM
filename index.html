@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Harbor CRM: free contact and sales pipeline tracker</title>
+<meta name="description" content="Harbor CRM is a free, simple CRM for small businesses and freelancers. Track contacts, follow-ups and your sales pipeline, see your forecast and won revenue, and import or export CSV. Your data stays on your own device.">
+<meta property="og:type" content="website"><meta property="og:title" content="Harbor CRM: free contact and sales pipeline tracker"><meta property="og:description" content="Harbor CRM is a free, simple CRM for small businesses and freelancers. Track contacts, follow-ups and your sales pipeline, see your forecast and won revenue, and import or export CSV. Your data stays on your own device.">
+<meta name="twitter:card" content="summary"><meta name="theme-color" content="#14213D">
+
+<meta name="claude:search" content="A visual CRM for contacts, deals and follow-ups. A navy dashboard shows forecast revenue, win rate, monthly won revenue and due follow-ups. Contacts open in a detail panel with an activity log, a drag-and-drop pipeline board, CSV import and export, and light or dark mode. Similar to Pipedrive or HubSpot. Data stays in the browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#EEF1F6;--sf:#fff;--ink:#14213D;--mut:#667189;--line:#E1E6EF;--nav:#14213D;--ac:#F26B1D;--onac:#fff;--bad:#D6333A;--ok:#0E9F77;--hov:#F5F7FB;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1220;--sf:#131C2E;--ink:#E8ECF6;--mut:#8D9AB5;--line:#22304A;--nav:#080E1A;--ac:#FF8A3D;--onac:#1A0E04;--bad:#FF6B72;--ok:#2BD1A0;--hov:#182338;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1220;--sf:#131C2E;--ink:#E8ECF6;--mut:#8D9AB5;--line:#22304A;--nav:#080E1A;--ac:#FF8A3D;--onac:#1A0E04;--bad:#FF6B72;--ok:#2BD1A0;--hov:#182338;color-scheme:dark}
+html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
+h1,h2,h3,.big{font-family:'Bricolage Grotesque','Plus Jakarta Sans',system-ui,sans-serif;margin:0;letter-spacing:-.02em}
+h1{font-size:28px;font-weight:800}h2{font-size:18px;margin-bottom:10px}
+.app{display:grid;grid-template-columns:208px 1fr;min-height:100dvh}
+aside{background:var(--nav);color:#C9D3E6;padding:20px 12px;display:flex;flex-direction:column;gap:4px}
+.logo{font:800 22px 'Bricolage Grotesque',sans-serif;color:#fff;padding:0 10px 18px}.logo b{color:var(--ac)}
+aside button{display:block;width:100%;text-align:left;font:500 15px 'Plus Jakarta Sans',system-ui,sans-serif;color:inherit;background:none;border:0;border-left:3px solid transparent;border-radius:0 10px 10px 0;padding:10px 12px;cursor:pointer}
+aside button:hover{background:rgba(255,255,255,.06)}
+aside button.on{color:#fff;background:rgba(255,255,255,.1);border-color:var(--ac)}
+main{padding:24px;min-width:0}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.top p{margin:0}
+.mut,small{color:var(--mut)}
+.hero{background:var(--nav);color:#fff;border-radius:18px;padding:22px;margin-bottom:16px;border:1px solid var(--line)}
+.hero .big{font-size:clamp(34px,7vw,52px);font-weight:800;line-height:1.05;color:var(--ac)}
+.hero small{color:#AEBBD3}
+.hs{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:16px}.hs b{display:block;font:700 20px 'Bricolage Grotesque',sans-serif}
+.bar{display:flex;height:14px;gap:3px;margin:16px 0 8px}.bar i{display:block;border-radius:7px;background:var(--sc)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:#AEBBD3}.leg span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--sc);margin-right:6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px}
+.panel{background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.grow{flex:1;min-width:0}
+.src{margin:9px 0}.src div{height:7px;border-radius:4px;background:var(--ac);margin-top:4px}
+.av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 13px 'Plus Jakarta Sans',sans-serif}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
+.chip{flex:none;font:500 14px 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--sf);border:1px solid var(--line);border-radius:99px;padding:5px 13px;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
+.btn{font:600 15px 'Plus Jakarta Sans',system-ui,sans-serif;border:1px solid var(--ac);background:var(--ac);color:var(--onac);border-radius:10px;padding:9px 16px;cursor:pointer;width:auto}
+.btn.g{background:none;color:var(--ink);border-color:var(--line)}.btn.d{background:none;color:var(--bad);border-color:var(--bad)}.btn.s{padding:4px 11px;font-size:13px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.scroll{overflow-x:auto;background:var(--sf);border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mut);padding:11px 14px;cursor:pointer;white-space:nowrap}
+td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:middle}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--hov)}
+td select{width:auto;padding:3px 8px;font-size:14px;border-radius:99px;border-color:var(--sc);background:color-mix(in srgb,var(--sc) 14%,var(--sf))}
+.tag{display:inline-block;font-size:12px;padding:0 8px;margin:1px 3px 1px 0;border-radius:6px;background:var(--hov);border:1px solid var(--line)}
+.due{color:var(--bad);font-weight:600}.num{font-variant-numeric:tabular-nums}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px}
+.col{background:color-mix(in srgb,var(--sc) 8%,var(--bg));border-radius:14px;padding:10px;min-height:180px;border-top:4px solid var(--sc)}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;cursor:grab}
+.card select{margin-top:8px;padding:4px 8px;font-size:14px}
+.empty{padding:30px 16px;text-align:center;color:var(--mut)}
+textarea{min-height:100px;resize:vertical}
+.ov{position:fixed;inset:0;background:rgba(5,10,20,.55);display:flex;justify-content:flex-end;overflow:hidden}
+.dr{background:var(--sf);width:100%;max-width:480px;height:100%;overflow-y:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));animation:sl .2s ease-out}
+@keyframes sl{from{transform:translateX(40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.dr{animation:none}}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+label{display:block;font-weight:500;font-size:14px}label input,label select,label textarea{margin-top:4px;font-weight:400}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tl{border-left:2px solid var(--line);margin:10px 0 0 6px;padding-left:14px}.tl div{margin-bottom:10px}
+.err{color:var(--bad);margin:8px 0 0}
+@media(max-width:760px){.app{display:block}main{padding:16px 14px 96px}
+aside{position:fixed;z-index:5;left:0;right:0;bottom:0;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:2px}
+.logo{display:none}aside button{text-align:center;padding:10px 2px;font-size:13px;border-left:0;border-top:3px solid transparent;border-radius:0 0 10px 10px}aside button.on{border-top-color:var(--ac)}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="app"><aside id="nav"></aside><main id="app"></main></div>
+<p class="mut" style="text-align:center;font-size:13px;padding:8px 16px 96px;margin:0">Harbor CRM is free to use. Track contacts, follow-ups and deals with a pipeline board, dashboard and CSV import. Your data is saved only on your own device and is never sent to a server.</p>
+<div id="modal"></div>
+<script>
+const ST=['Lead','Contacted','Proposal','Won','Lost'],SC=['#8A94A8','#3E8BFF','#F2A93B','#19B38A','#E5484D'],PR=[.1,.3,.6,1,0],OPEN=['Lead','Contacted','Proposal'],K='harbor-crm-v2',TK='harbor-theme',PK='harbor-profile';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)},TD=()=>ago(0);
+const days=d=>d?Math.max(0,Math.floor((Date.now()-new Date(d))/864e5)):null;
+const money=n=>(P.cur||'$')+Math.round(n).toLocaleString('en-US');
+const fd=d=>d?new Date(d+'T12:00').toLocaleDateString('en',{month:'short',day:'numeric'}):'—';
+const av=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return `<span class="av" style="background:hsl(${h},50%,42%)">${esc(n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase())}</span>`};
+const tags=t=>(t||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join('');
+function seed(){return [['Maya Okafor','Brightwell Logistics','Referral','Proposal',18000,6,-1,'priority,logistics'],['Daniel Reyes','Northpoint Dental','Website','Contacted',4200,20,-3,'healthcare'],['Priya Nair','Lumen Studio','LinkedIn','Lead',2500,null,2,'design'],['Tom Becker','Becker & Sons','Event','Won',9500,12,14,'retail'],['Lena Fischer','Alpenglow Travel','Referral','Won',14000,40,20,'travel,priority'],['Sam Idowu','Idowu Fitness','Cold email','Lost',3000,45,null,''],['Chloe Martin','Martin Legal','LinkedIn','Proposal',7800,3,4,'legal'],['Arjun Patel','Patel Foods','Website','Lead',1800,2,5,'food'],['Elena Rossi','Rossi Design','Event','Contacted',5200,25,0,'design'],['Noah Kim','Kim Robotics','Cold email','Lead',6400,40,-6,'tech'],['Grace Liu','Liu Analytics','Referral','Won',11000,70,30,'tech,priority'],['Omar Haddad','Haddad Imports','Website','Proposal',9000,16,1,'retail']].map(([n,c,s,st,v,d,nx,t])=>({id:uid(),name:n,company:c,email:n.split(' ')[0].toLowerCase()+'@'+c.toLowerCase().replace(/\W/g,'')+'.example',phone:'',source:s,stage:st,value:v,last:d==null?'':ago(d),next:nx==null?'':ago(-nx),tags:t,notes:'',won:st=='Won'?ago(d):'',log:d==null?[]:[{d:ago(d),t:'Email',x:'Intro and next steps sent'}]}))}
+let S={c:[],v:'dash',q:'',st:'',sort:'name',dir:1,m:null,msg:'',del:0,err:'',clr:0};
+try{const r=localStorage.getItem(K);S.c=r?JSON.parse(r):[];if(!Array.isArray(S.c))S.c=[]}catch(e){S.c=[]}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S.c))}catch(e){}};save();
+try{const t=localStorage.getItem(TK);if(t)document.documentElement.dataset.theme=t}catch(e){}
+let P={};try{P=JSON.parse(localStorage.getItem(PK)||'{}')||{}}catch(e){}
+
+function dash(){
+ const c=S.c;
+ const by=ST.map((s,i)=>{const l=c.filter(x=>x.stage==s);return{s,i,n:l.length,v:l.reduce((a,x)=>a+x.value,0)}});
+ const open=by[0].v+by[1].v+by[2].v,fc=c.reduce((a,x)=>a+(OPEN.includes(x.stage)?x.value*PR[ST.indexOf(x.stage)]:0),0),W=by[3],L=by[4],rate=W.n+L.n?Math.round(100*W.n/(W.n+L.n))+'%':'0%';
+ const tot=by.slice(0,4).reduce((a,b)=>a+b.v,0)||1,nOpen=by[0].n+by[1].n+by[2].n;
+ const ms=[];for(let i=5;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);ms.push({k:d.toISOString().slice(0,7),l:d.toLocaleString('en',{month:'short'}),v:0})}
+ c.filter(x=>x.stage=='Won'&&x.won).forEach(x=>{const m=ms.find(m=>m.k==x.won.slice(0,7));if(m)m.v+=x.value});
+ const mx=Math.max(...ms.map(m=>m.v),1);
+ const chart=`<svg viewBox="0 0 360 170" style="width:100%;height:auto" role="img" aria-label="Won revenue by month">${ms.map((m,i)=>{const h=Math.max(m.v/mx*110,m.v?4:2),x=12+i*58;return `<rect x="${x}" y="${130-h}" width="40" height="${h}" rx="8" fill="${m.v?'var(--ac)':'var(--line)'}"/><text x="${x+20}" y="150" text-anchor="middle" font-size="12" fill="var(--mut)">${m.l}</text>${m.v?`<text x="${x+20}" y="${124-h}" text-anchor="middle" font-size="11" fill="var(--ink)">${money(m.v/1000)}k</text>`:''}`}).join('')}</svg>`;
+ const due=c.filter(x=>OPEN.includes(x.stage)&&x.next&&x.next<=ago(-3)).sort((a,b)=>a.next.localeCompare(b.next));
+ const src={};c.forEach(x=>{const k=x.source||'Unknown';src[k]=src[k]||{n:0,w:0};src[k].n++;if(x.stage=='Won')src[k].w+=x.value});
+ const sl=Object.entries(src).sort((a,b)=>b[1].n-a[1].n),sm=sl.length?sl[0][1].n:1;
+ return `${c.length?'':`<div class="panel"><h2>Let’s add your first contacts</h2><p class="mut" style="margin-top:0">Everything is at zero because nothing has been added yet. Add a contact, import a spreadsheet, or set up your details.</p><div class="act" style="margin:0"><button class="btn" onclick="A.edit()">Add a contact</button><button class="btn g" onclick="A.go('data')">Import a CSV</button><button class="btn g" onclick="A.go('profile')">Add your details</button></div></div>`}<div class="hero"><small>Forecast, weighted by stage</small><div class="big">${money(fc)}</div><div class="bar">${by.slice(0,4).map(b=>`<i style="--sc:${SC[b.i]};width:${100*b.v/tot}%" title="${b.s}: ${money(b.v)}"></i>`).join('')}</div><div class="leg">${by.slice(0,4).map(b=>`<span style="--sc:${SC[b.i]}">${b.s} ${money(b.v)}</span>`).join('')}</div>
+ <div class="hs"><div><small>Open pipeline</small><b>${money(open)}</b></div><div><small>Open deals</small><b>${nOpen}</b></div><div><small>Won revenue</small><b>${money(W.v)}</b></div><div><small>Win rate</small><b>${rate}</b></div><div><small>Avg won deal</small><b>${W.n?money(W.v/W.n):money(0)}</b></div></div></div>
+ <div class="two"><div class="panel"><h2>Follow-ups due</h2>${due.length?due.slice(0,6).map(x=>`<div class="row">${av(x.name)}<div class="grow" style="cursor:pointer" onclick="A.edit('${x.id}')"><b>${esc(x.name)}</b><br><small class="${x.next<TD()?'due':''}">${x.next<TD()?'Overdue since ':x.next==TD()?'Today ':'Due '}${x.next<TD()||x.next>TD()?fd(x.next):''}</small></div><button class="btn s" onclick="A.done('${x.id}')">Done</button></div>`).join(''):'<p class="mut">Nothing due in the next 3 days.</p>'}</div>
+ <div class="panel"><h2>Won revenue by month</h2>${chart}</div></div>
+ <div class="panel"><h2>Where contacts come from</h2>${sl.length?'':'<p class="mut">No contacts yet.</p>'}${sl.map(([k,v])=>`<div class="src"><span>${esc(k)}</span> <small>${v.n} contact${v.n>1?'s':''}, ${money(v.w)} won</small><div style="width:${100*v.n/sm}%"></div></div>`).join('')}</div>`}
+
+function rows(){const q=S.q.toLowerCase(),k=S.sort,v=o=>k=='stage'?ST.indexOf(o.stage):(o[k]??'');
+ return S.c.filter(x=>(!S.st||x.stage==S.st)&&(!q||[x.name,x.company,x.email,x.source,x.tags,x.notes].join(' ').toLowerCase().includes(q))).sort((a,b)=>(typeof v(a)=='number'?v(a)-v(b):String(v(a)).localeCompare(String(v(b))))*S.dir)}
+function tbl(){const l=rows();if(!l.length)return `<p class="empty">${S.c.length?'No contacts match these filters.':'No contacts yet. Add one or import a CSV.'}</p>`;
+ const h=(k,t)=>`<th onclick="A.sort('${k}')">${t}${S.sort==k?(S.dir>0?' ↑':' ↓'):''}</th>`;
+ return `<table><thead><tr>${h('name','Contact')}${h('stage','Stage')}${h('value','Value')}${h('next','Follow-up')}<th>Tags</th></tr></thead><tbody>${l.map(x=>{const od=x.next&&x.next<TD()&&OPEN.includes(x.stage);return `<tr onclick="A.edit('${x.id}')"><td><div class="row" style="padding:0">${av(x.name)}<div><b>${esc(x.name)}</b><br><small>${esc(x.company)}</small></div></div></td><td><select style="--sc:${SC[ST.indexOf(x.stage)]}" onclick="event.stopPropagation()" onchange="A.move('${x.id}',this.value)">${ST.map(s=>`<option ${s==x.stage?'selected':''}>${s}</option>`).join('')}</select></td><td class="num">${money(x.value)}</td><td class="${od?'due':''}">${fd(x.next)}</td><td>${tags(x.tags)}</td></tr>`}).join('')}</tbody></table>`}
+const contacts=()=>`<div style="display:flex;gap:8px;margin-bottom:10px"><input id="sq" type="search" placeholder="Search name, company, tag, notes (press /)" value="${esc(S.q)}" oninput="A.q(this.value)"></div><div class="chips"><button class="chip ${S.st?'':'on'}" onclick="A.st('')">All ${S.c.length}</button>${ST.map(s=>`<button class="chip ${S.st==s?'on':''}" onclick="A.st('${s}')">${s} ${S.c.filter(x=>x.stage==s).length}</button>`).join('')}</div><div class="scroll" id="tbl">${tbl()}</div>`;
+const pipe=()=>`<p class="mut" style="margin-top:0">Drag a card to another column, or use the menu on a card.</p><div class="board">${ST.map((s,i)=>{const l=S.c.filter(x=>x.stage==s);return `<div class="col" style="--sc:${SC[i]}" ondragover="event.preventDefault()" ondrop="A.drop(event,'${s}')"><h3>${s}</h3><small>${l.length} contact${l.length==1?'':'s'}, ${money(l.reduce((a,x)=>a+x.value,0))}</small>${l.map(x=>`<div class="card" draggable="true" ondragstart="event.dataTransfer.setData('text','${x.id}')"><div class="row" style="padding:0">${av(x.name)}<div class="grow" style="cursor:pointer" onclick="A.edit('${x.id}')"><b>${esc(x.name)}</b><br><small>${esc(x.company)}</small></div></div><div style="margin-top:6px"><b>${money(x.value)}</b> <small class="${x.next&&x.next<TD()&&OPEN.includes(s)?'due':''}">${x.next?'Follow up '+fd(x.next):''}</small></div><select onchange="A.move('${x.id}',this.value)">${ST.map(t=>`<option ${t==s?'selected':''}>${t}</option>`).join('')}</select></div>`).join('')}</div>`}).join('')}</div>`;
+
+const COLS=['name','company','email','phone','source','stage','value','last','next','tags','notes'],HDR=['name','company','email','phone','source','stage','value','last_contact','next_followup','tags','notes'];
+function csv(){const e=v=>/[",\n]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':v;return [HDR.join(','),...S.c.map(x=>COLS.map(k=>e(x[k]??'')).join(','))].join('\n')}
+function parseCSV(t){const r=[];let row=[],c='',q=0;for(let i=0;i<t.length;i++){const h=t[i];if(q){if(h=='"'){if(t[i+1]=='"'){c+='"';i++}else q=0}else c+=h}else if(h=='"')q=1;else if(h==','){row.push(c);c=''}else if(h=='\n'||h=='\r'){if(h=='\r'&&t[i+1]=='\n')i++;row.push(c);c='';r.push(row);row=[]}else c+=h}if(c||row.length){row.push(c);r.push(row)}return r.filter(x=>x.some(v=>v.trim()))}
+const data=()=>`<div class="two"><div class="panel"><h2>Import contacts</h2><p class="mut" style="margin-top:0">Paste CSV with a header row, or choose a file. Columns: name (required), company, email, phone, source, stage, value, last_contact, next_followup, tags, notes.</p><textarea id="paste" placeholder="name,company,stage,value&#10;Ada Lovelace,Analytical Co,Lead,5000"></textarea><div class="act"><button class="btn" onclick="A.imp()">Import pasted CSV</button><input type="file" accept=".csv,text/csv,text/plain" onchange="A.file(this)" style="width:auto"></div>${S.msg?`<p><b>${esc(S.msg)}</b></p>`:''}</div>
+<div class="panel"><h2>Export</h2><p class="mut" style="margin-top:0">Tap the box, copy, and paste into a spreadsheet.</p><textarea readonly onclick="this.select()">${esc(csv())}</textarea></div></div>
+<div class="panel"><h2>Reset</h2><div class="act" style="margin:0"><button class="btn g" onclick="A.sample()">Add sample data</button>${S.clr?`<button class="btn d" onclick="A.clear()">Confirm: delete all ${S.c.length} contacts</button><button class="btn g" onclick="S.clr=0;render()">Cancel</button>`:`<button class="btn d" onclick="S.clr=1;render()">Delete all contacts</button>`}</div></div>`;
+
+const profile=()=>`<div class="panel" style="max-width:560px"><h2>Your details</h2><p class="mut" style="margin-top:0">Personalize Harbor with your name, business and currency. Saved in this browser only.</p><div class="fg">${[['name','Your name'],['biz','Business name'],['email','Email','email'],['phone','Phone','tel']].map(([k,l,t])=>`<label>${l}<input id="p_${k}" type="${t||'text'}" value="${esc(P[k])}"></label>`).join('')}<label>Currency<select id="p_cur">${['$','€','£','₹','¥','₦','R$'].map(c=>`<option ${c==(P.cur||'$')?'selected':''}>${c}</option>`).join('')}</select></label></div><div class="act"><button class="btn" onclick="A.prof()">Save details</button></div>${S.msg?`<p><b>${esc(S.msg)}</b></p>`:''}</div>`;
+const TT={dash:'Dashboard',contacts:'Contacts',pipe:'Pipeline',data:'Import & export',profile:'Your details'};
+function render(){$('#nav').innerHTML=`<div class="logo">${esc(P.biz||'Harbor')}<b>.</b></div>`+[['dash','Dashboard'],['contacts','Contacts'],['pipe','Pipeline'],['data','Data'],['profile','Profile']].map(([k,l])=>`<button class="${S.v==k?'on':''}" onclick="A.go('${k}')">${l}</button>`).join('');
+ $('#app').innerHTML=`<div class="top"><div><h1>${esc(S.v=='dash'&&P.name?'Hi, '+P.name.split(' ')[0]:TT[S.v])}</h1><p class="mut">${new Date().toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric'})}</p></div><div class="act" style="margin:0"><button class="btn g" onclick="A.theme()">Light / dark</button><button class="btn" onclick="A.edit()">Add contact</button></div></div>`+{dash,contacts,pipe,data,profile}[S.v]()}
+function modal(){const m=S.m;if(!m){$('#modal').innerHTML='';return}
+ $('#modal').innerHTML=`<div class="ov" onclick="if(event.target==this)A.close()"><div class="dr"><h2 style="font-size:22px">${m.id?esc(m.name||'Contact'):'New contact'}</h2>${m.id?`<div class="act"><button class="btn g s" onclick="A.log('Call')">Log call</button><button class="btn g s" onclick="A.log('Email')">Log email</button><button class="btn g s" onclick="A.log('Meeting')">Log meeting</button></div><input id="f_ln" placeholder="Optional note for the log entry">`:''}
+ <div class="fg">${[['name','Name'],['company','Company'],['email','Email','email'],['phone','Phone','tel'],['source','Source'],['value','Deal value','number'],['next','Next follow-up','date'],['tags','Tags, comma separated']].map(([k,l,t])=>`<label>${l}<input id="f_${k}" type="${t||'text'}" value="${esc(m[k])}"></label>`).join('')}<label>Stage<select id="f_stage">${ST.map(s=>`<option ${s==m.stage?'selected':''}>${s}</option>`).join('')}</select></label></div><label>Notes<textarea id="f_notes">${esc(m.notes)}</textarea></label>${S.err?`<p class="err">${S.err}</p>`:''}
+ <div class="act"><button class="btn" onclick="A.save()">Save contact</button><button class="btn g" onclick="A.close()">Close</button>${m.id?`<button class="btn d" onclick="A.del()">${S.del?'Confirm delete':'Delete'}</button>`:''}</div>
+ ${m.id?`<h3>Activity</h3><div class="tl">${(m.log||[]).length?[...m.log].reverse().map(l=>`<div><b>${esc(l.t)}</b> <small>${fd(l.d)}</small><br>${esc(l.x)}</div>`).join(''):'<small>No activity yet. Log a call, email or meeting above.</small>'}</div>`:''}</div></div>`}
+const read=()=>{['name','company','email','phone','source','stage','next','tags','notes'].forEach(k=>S.m[k]=$('#f_'+k).value);S.m.value=parseFloat($('#f_value').value)||0;if(S.m.stage=='Won'&&!S.m.won)S.m.won=TD()};
+const commit=()=>{if(S.m.id)S.c=S.c.map(x=>x.id==S.m.id?S.m:x);else{S.m.id=uid();S.m.log=S.m.log||[];S.c.push(S.m)}save()};
+const A={
+ go(v){S.v=v;S.msg='';S.clr=0;render();scrollTo(0,0)},
+ q(v){S.q=v;$('#tbl').innerHTML=tbl()},st(v){S.st=v;render()},
+ sort(k){S.dir=S.sort==k?-S.dir:1;S.sort=k;$('#tbl').innerHTML=tbl()},
+ theme(){const d=document.documentElement,dk=matchMedia('(prefers-color-scheme:dark)').matches,cur=d.dataset.theme||(dk?'dark':'light'),n=cur=='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem(TK,n)}catch(e){}},
+ edit(id){S.m=id?JSON.parse(JSON.stringify(S.c.find(x=>x.id==id))):{id:'',name:'',company:'',email:'',phone:'',source:'',stage:'Lead',value:0,last:'',next:'',tags:'',notes:'',won:'',log:[]};S.del=0;S.err='';modal()},
+ save(){read();if(!S.m.name.trim()){S.err='Add a name to save this contact.';modal();return}commit();A.close()},
+ log(t){read();if(!S.m.name.trim()){S.err='Add a name first.';modal();return}const x=$('#f_ln').value.trim();S.m.log=(S.m.log||[]).concat({d:TD(),t,x:x||t+' logged'});S.m.last=TD();commit();modal()},
+ del(){if(!S.del){read();S.del=1;modal();return}S.c=S.c.filter(x=>x.id!=S.m.id);save();A.close()},
+ close(){S.m=null;modal();render()},
+ move(id,st){const x=S.c.find(o=>o.id==id);if(x){x.stage=st;if(st=='Won'&&!x.won)x.won=TD();save();render()}},
+ done(id){const x=S.c.find(o=>o.id==id);x.last=TD();x.next=ago(-7);(x.log=x.log||[]).push({d:TD(),t:'Follow-up',x:'Follow-up completed, next set in 7 days'});save();render()},
+ drop(e,st){e.preventDefault();A.move(e.dataTransfer.getData('text'),st)},
+ file(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>A.imp(r.result);r.readAsText(f)},
+ imp(t){const r=parseCSV(typeof t=='string'?t:$('#paste').value);if(r.length<2){S.msg='Add a header row and at least one row of data.';render();return}
+  const al={name:['name','full name','contact'],company:['company','organization','organisation'],email:['email','e-mail'],phone:['phone','mobile','tel'],source:['source','channel'],stage:['stage','status'],value:['value','deal value','amount','deal'],last:['last_contact','last contact','last contacted','last_contacted'],next:['next_followup','next follow-up','next','follow up'],tags:['tags','tag'],notes:['notes','note']};
+  const hd=r[0].map(h=>h.trim().toLowerCase()),ix=k=>hd.findIndex(h=>al[k].includes(h));
+  if(ix('name')<0){S.msg='The header row needs a “name” column. Found: '+r[0].join(', ');render();return}
+  const dt=v=>{const d=new Date(v);return v&&!isNaN(d)?d.toISOString().slice(0,10):''};
+  let n=0;r.slice(1).forEach(row=>{const g=k=>ix(k)<0?'':(row[ix(k)]||'').trim();if(!g('name'))return;const st=ST.find(s=>s.toLowerCase()==g('stage').toLowerCase())||'Lead';
+   S.c.push({id:uid(),name:g('name'),company:g('company'),email:g('email'),phone:g('phone'),source:g('source'),stage:st,value:parseFloat(g('value').replace(/[^0-9.\-]/g,''))||0,last:dt(g('last')),next:dt(g('next')),tags:g('tags'),notes:g('notes'),won:st=='Won'?(dt(g('last'))||TD()):'',log:[]});n++});
+  save();S.msg=`Imported ${n} contact${n==1?'':'s'}.`;render()},
+ sample(){S.c=S.c.concat(seed());save();render()},
+ clear(){S.c=[];S.clr=0;save();render()},
+ prof(){['name','biz','email','phone','cur'].forEach(k=>P[k]=$('#p_'+k).value.trim());try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}S.msg='Saved.';render()}
+};
+addEventListener('keydown',e=>{if(e.key=='Escape'&&S.m){A.close();return}if(e.target.matches('input,textarea,select')||S.m||e.metaKey||e.ctrlKey)return;if(e.key=='/'){e.preventDefault();A.go('contacts');setTimeout(()=>$('#sq')&&$('#sq').focus())}if(e.key=='n'){e.preventDefault();A.edit()}});
+render();
+</script>
+</body>
+</html>
